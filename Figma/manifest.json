@@ -1,0 +1,15 @@
+{
+  "name": "Pato Interativo | IFBA",
+  "id": "1505202611220106002",
+  "api": "1.0.0",
+  "main": "codigo.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+*.bat text eol=crlf
+*.pdf binary
+*.pptx binary
+*.fig binary
+*.png binary
+/Projeto/Firmware-fornecido/mpu6050/mpu6050.ino -text
