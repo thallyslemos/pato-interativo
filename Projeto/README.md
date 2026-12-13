@@ -1,5 +1,7 @@
 # Projeto Java
 
+Os atalhos **Etapa 2** e **Etapa 3** seguem a numeração da entrega. A [tabela no README principal](../README.md#correspondência-com-o-roteiro-de-requisitos) relaciona cada atalho às etapas 1, 2 e 3 do PDF de requisitos.
+
 ## Conexão do sensor
 
 O Nano está com o firmware fornecido. O sketch de referência está em `Firmware-fornecido/mpu6050/mpu6050.ino`. Conecte a placa por um cabo USB de dados.
@@ -18,7 +20,7 @@ Exemplo de linha recebida pela COM9:
 ANG(12.28, 34.02, -0.00)
 ```
 
-Ao abrir a COM, mantenha o módulo parado durante a inicialização. Use **Definir posição neutra** quando o botão ficar disponível. O ângulo de cada articulação é relativo à referência. Diferenças de até ±3° mantêm a articulação no centro. A cabeça tem limite de ±42° e a asa de ±55°.
+Ao tentar abrir a COM, o pato retorna ao centro e aguarda uma nova referência, inclusive se a conexão falhar. Mantenha o módulo parado durante a inicialização. Use **Definir posição neutra** quando o botão ficar disponível. O ângulo de cada articulação é relativo à referência. Diferenças de até ±3° mantêm a articulação no centro. A cabeça tem limite de ±42° e a asa de ±55°.
 
 ## Controle e rotinas
 

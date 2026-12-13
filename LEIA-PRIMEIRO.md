@@ -4,6 +4,8 @@ Projeto de Interface Homem-Máquina do IFBA Vitória da Conquista, período 2026
 
 **Equipe** Ana Gomes Souza, Caio Ferreira Almeida, Gabriel Viana Morais, Magno dos Santos Silva e Thallys Viana Lemos.
 
+**Numeração das etapas:** os atalhos seguem a entrega da disciplina. No PDF de requisitos, a etapa 1 (só cabeça) corresponde ao atalho **Etapa 2**; as etapas 2 e 3 (cabeça, asa e automações) são demonstradas no atalho **Etapa 3**. Consulte a [tabela de correspondência](README.md#correspondência-com-o-roteiro-de-requisitos).
+
 ## Abrir no Windows
 
 1. Extraia o ZIP inteiro e abra [Iniciar-Etapa-2.bat](Projeto/Iniciar-Etapa-2.bat) para testar a cabeça. Feche a janela e abra [Iniciar-Etapa-3.bat](Projeto/Iniciar-Etapa-3.bat) para testar cabeça e asa.

@@ -16,8 +16,11 @@ final class DuckView extends JPanel {
     private static final int HEIGHT = 350;
     private static final double HEAD_X = 296;
     private static final double HEAD_Y = 150;
+    private static final int HEAD_OFFSET_X = 99;
     private static final double WING_X = 343;
     private static final double WING_Y = 221;
+    private static final double WING_DRAW_X = 333;
+    private static final double WING_SCALE = 1.12;
 
     private enum Part { HEAD, WING }
 
@@ -86,11 +89,15 @@ final class DuckView extends JPanel {
         double x = (point.x - (getWidth() - SIDE * scale) / 2) / scale;
         double y = (point.y - (getHeight() - HEIGHT * scale) / 2) / scale;
         if (wingEnabled) {
-            var local = AffineTransform.getRotateInstance(Math.toRadians(pose.wing()), WING_X, WING_Y)
+            var rotated = AffineTransform.getRotateInstance(Math.toRadians(-pose.wing()), WING_DRAW_X, WING_Y)
                     .transform(new Point2D.Double(x, y), null);
+            var local = new Point2D.Double(
+                    WING_X - (rotated.getX() - WING_DRAW_X) / WING_SCALE,
+                    WING_Y + (rotated.getY() - WING_Y) / WING_SCALE);
             if (wing().contains(local) || local.distance(WING_X, WING_Y) < 24) return Part.WING;
         }
-        return new Ellipse2D.Double(232, 79, 131, 129).contains(x, y) ? Part.HEAD : null;
+        return new Ellipse2D.Double(232, 79, 131, 129).contains(x - HEAD_OFFSET_X, y)
+                ? Part.HEAD : null;
     }
 
     private void key(String key, int head, int wing) {
@@ -163,14 +170,20 @@ final class DuckView extends JPanel {
         g.draw(new QuadCurve2D.Double(217, 253, 268, 276, 318, 269));
 
         Graphics2D wingLayer = (Graphics2D) g.create();
-        wingLayer.rotate(Math.toRadians(-pose.wing()), WING_X, WING_Y);
+        wingLayer.translate(WING_DRAW_X, WING_Y);
+        wingLayer.rotate(Math.toRadians(pose.wing()));
+        wingLayer.scale(-WING_SCALE, WING_SCALE);
+        wingLayer.translate(-WING_X, -WING_Y);
         colored(wingLayer, wing(), new Color(0xF8B746));
         wingLayer.setColor(new Color(0xB46B31));
         wingLayer.setStroke(new BasicStroke(2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         wingLayer.draw(new QuadCurve2D.Double(359, 224, 375, 235, 392, 231));
         wingLayer.draw(new QuadCurve2D.Double(364, 231, 379, 241, 403, 237));
         wingLayer.dispose();
-        head(g);
+        Graphics2D headLayer = (Graphics2D) g.create();
+        headLayer.translate(HEAD_OFFSET_X, 0);
+        head(headLayer);
+        headLayer.dispose();
     }
 
     private void head(Graphics2D g) {
@@ -224,10 +237,10 @@ final class DuckView extends JPanel {
         g.setStroke(new BasicStroke(1.4f));
         g.setFont(getFont().deriveFont(Font.BOLD, 12f));
         g.setColor(new Color(0x267369));
-        g.drawLine(239, 74, 353, 74);
-        g.drawLine(239, 74, 246, 70);
-        g.drawLine(353, 74, 346, 70);
-        g.drawString("CABEÇA", 271, 61);
+        g.drawLine(239 + HEAD_OFFSET_X, 74, 353 + HEAD_OFFSET_X, 74);
+        g.drawLine(239 + HEAD_OFFSET_X, 74, 246 + HEAD_OFFSET_X, 70);
+        g.drawLine(353 + HEAD_OFFSET_X, 74, 346 + HEAD_OFFSET_X, 70);
+        g.drawString("CABEÇA", 271 + HEAD_OFFSET_X, 61);
         if (wingEnabled) {
             g.drawLine(452, 187, 452, 247);
             g.drawLine(452, 187, 448, 194);

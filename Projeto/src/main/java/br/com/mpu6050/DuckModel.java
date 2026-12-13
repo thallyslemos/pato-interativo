@@ -60,6 +60,11 @@ final class DuckModel {
 
     void clearReference() { reference = null; }
 
+    void beginSensorConnection() {
+        clearReference();
+        center();
+    }
+
     void apply(Protocol.Packet sample) {
         if (reference != null) {
             setPose(sensorAngle(sample.x(), reference.head()),

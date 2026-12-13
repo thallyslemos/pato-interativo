@@ -7,6 +7,18 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class DuckModelTest {
+    @Test void tentativaDeConexaoSemDadosRetornaAoCentroEAguardaNeutro() {
+        DuckModel model = new DuckModel(true);
+        model.zero(angle(10, 20));
+        model.apply(angle(25, 35));
+        assertEquals(new DuckModel.Pose(15, 15), model.pose());
+
+        model.beginSensorConnection();
+        assertEquals(DuckModel.CENTER, model.pose());
+        model.apply(angle(30, 40));
+        assertEquals(DuckModel.CENTER, model.pose());
+    }
+
     @Test void etapa2AplicaApenasCabecaEImpedeUsarAsa() {
         DuckModel model = new DuckModel(false);
         model.setPose(12, 30);

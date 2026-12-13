@@ -396,7 +396,7 @@ public final class DuckApp extends JFrame {
         sample = null;
         inbound.set(null);
         waitingReported = false;
-        model.clearReference();
+        model.beginSensorConnection();
         SerialSession current = new SerialSession();
         session = current;
         announce("Abrindo " + port, "Mantenha o sensor imóvel.");

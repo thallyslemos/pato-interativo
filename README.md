@@ -12,6 +12,18 @@ Projeto de Interface Homem-Máquina do IFBA, campus Vitória da Conquista, perí
 | Asa para cima e para baixo | Fixa em 0° | Mouse, teclas ↑ e ↓ ou eixo Y do sensor |
 | Rotinas editáveis | **Olhar para os lados** | **Olhar para os lados** e **Bater a asa** |
 
+### Correspondência com o roteiro de requisitos
+
+Os nomes dos atalhos seguem a numeração usada na entrega da disciplina. O PDF de requisitos usa outra numeração para a evolução funcional:
+
+| Roteiro de requisitos | Atalho do aplicativo | O que demonstrar |
+| --- | --- | --- |
+| Etapa 1: dois movimentos da cabeça | `Iniciar-Etapa-2.bat` | Cabeça à esquerda e à direita; asa bloqueada |
+| Etapa 2: acrescentar o movimento vertical da asa | `Iniciar-Etapa-3.bat` | Cabeça nos dois sentidos e asa para cima e para baixo |
+| Etapa 3: quatro movimentos e duas automações | `Iniciar-Etapa-3.bat` | Quatro movimentos, **Olhar para os lados** e **Bater a asa** |
+
+Assim, as etapas 2 e 3 exibidas no programa são as duas versões executáveis da entrega. O documento de requisitos também menciona Python no mini mundo, mas especifica Java nos requisitos e no resultado final; esta implementação é Java.
+
 ## Rodar no Windows
 
 ### Pelo Git
